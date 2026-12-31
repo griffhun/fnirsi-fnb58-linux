@@ -147,7 +147,7 @@ ln -s "$PWD/skills/measure-usb-power" ~/.claude/skills/measure-usb-power
 
 ## Tested with
 
-One FNB58 (USB ID 2e3c:5558) on Manjaro Linux. Reports about other distributions and firmware versions are welcome.
+One FNB58 (USB ID 2e3c:5558) with firmware V1.17, on Manjaro Linux. Reports about other distributions and firmware versions are welcome.
 Other FNIRSI meters are not supported.
 
 The tests use a simulated meter, so they need no hardware:
