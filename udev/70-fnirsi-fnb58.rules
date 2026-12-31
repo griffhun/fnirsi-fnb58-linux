@@ -1,0 +1,5 @@
+# FNIRSI FNB58 USB power meter: access without root for the user logged in at this computer.
+# The file number must stay below 73, otherwise the "uaccess" tag has no effect.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2e3c", ATTRS{idProduct}=="5558", TAG+="uaccess"
+# For use over SSH or as a service, "uaccess" does not help: use a group instead, for example
+# SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2e3c", ATTRS{idProduct}=="5558", MODE="0660", GROUP="dialout"
