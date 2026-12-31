@@ -115,6 +115,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("-s", "--seconds", type=float, default=60, help="recording time (default: 60)")
     parser.add_argument("-o", "--output", type=Path, help="output file (default: usb-power-<date>-<time>.txt)")
+    parser.add_argument("--json", action="store_true", help="print the summary as JSON")
     args = parser.parse_args()
     if args.seconds <= 0:
         parser.error("--seconds must be greater than 0")
@@ -146,7 +147,7 @@ def main():
     if not samples:
         sys.exit("No samples recorded")
     analyzer = Path(__file__).resolve().parent / "analyze-usb-power.py"
-    sys.exit(subprocess.run([sys.executable, str(analyzer), str(path)]).returncode)
+    sys.exit(subprocess.run([sys.executable, str(analyzer), str(path)] + ["--json"] * args.json).returncode)
 
 
 if __name__ == "__main__":
